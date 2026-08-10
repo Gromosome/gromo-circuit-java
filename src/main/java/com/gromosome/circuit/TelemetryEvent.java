@@ -1,0 +1,2 @@
+package com.gromosome.circuit;import java.time.Instant;
+record TelemetryEvent(String circuit_id,String service,String target,String state,String outcome,String error,long duration_ms,Instant timestamp){static TelemetryEvent of(CircuitBreaker.Config c,CircuitBreaker.State s,String o,Throwable e,long ms){return new TelemetryEvent(c.id(),c.service(),c.target(),s.name().toLowerCase(),o,e==null?null:e.getMessage(),ms,Instant.now());}}
